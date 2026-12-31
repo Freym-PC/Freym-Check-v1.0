@@ -89,7 +89,7 @@ function makeSourceFeatures(sourceFiles) {
 
     for (const token of extractCodeTokens(file.text)) codeTokens.add(token);
     if (excerpts.length < 8 && totalChars < 24_000) {
-      const excerpt = file.text.slice(0, Math.min(3000, 24_000 - totalChars));
+      const excerpt = file.text.slice(0, Math.min(4448, 24_000 - totalChars));
       excerpts.push({ path: file.path, text: excerpt });
       totalChars += excerpt.length;
     }

@@ -22,7 +22,7 @@ $env:GEMINI_API_KEY = "tu-clave"
 npm start
 ```
 
-Abre <http://127.0.0.1:3000>. En cada entorno puedes indicar la URL y/o adjuntar su ZIP:
+Abre <http://127.0.0.1:4448>. En cada entorno puedes indicar la URL y/o adjuntar su ZIP:
 
 - Un ZIP de una página descargada se muestra como una captura web sin conexión. Se usa el HTML `index.html` más cercano a la raíz, o el HTML más cercano si no existe uno con ese nombre.
 - Un ZIP de código fuente se compara con otro ZIP usando rutas y tokens de código, sin ejecutar ni extraer los archivos al disco. Se admiten varios lenguajes; el análisis es léxico, no una comparación de AST ni una prueba de equivalencia funcional. Si el ZIP no contiene HTML, hace falta un ZIP de código para ambos entornos.
