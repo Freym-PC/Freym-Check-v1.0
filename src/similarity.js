@@ -13,18 +13,32 @@ function jaccardSimilarity(first, second) {
   return Math.round((intersection / (left.size + right.size - intersection)) * 100);
 }
 
-function calculateScores({ visual, text, structure }) {
-  const normalized = { visual, text, structure };
-  for (const [name, score] of Object.entries(normalized)) {
+function calculateScores(input) {
+  const scores = {};
+  for (const name of ['visual', 'text', 'structure', 'source']) {
+    if (input[name] !== undefined) scores[name] = input[name];
+  }
+  const hasWeb = ['visual', 'text', 'structure'].every((name) => scores[name] !== undefined);
+  const hasPartialWeb = ['visual', 'text', 'structure'].some((name) => scores[name] !== undefined) && !hasWeb;
+  const hasSource = scores.source !== undefined;
+  if ((!hasWeb && !hasSource) || hasPartialWeb) {
+    throw new Error('Se necesita una puntuación completa de página o código fuente.');
+  }
+  for (const [name, score] of Object.entries(scores)) {
     if (!Number.isFinite(score) || score < 0 || score > 100) {
       throw new Error(`La puntuación ${name} debe estar entre 0 y 100.`);
     }
   }
+  if (!hasWeb) return { overall: scores.source, ...scores };
+
+  const weights = hasSource
+    ? { visual: 0.4, text: 0.25, structure: 0.15, source: 0.2 }
+    : { visual: 0.5, text: 0.3, structure: 0.2 };
+  const overall = Object.entries(weights)
+    .reduce((total, [name, weight]) => total + scores[name] * weight, 0);
   return {
-    overall: Math.round(visual * 0.5 + text * 0.3 + structure * 0.2),
-    visual,
-    text,
-    structure
+    overall: Math.round(overall),
+    ...scores
   };
 }
 

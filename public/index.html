@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compara visualmente dos páginas web y revisa sus similitudes.">
+  <meta name="description" content="Compara páginas web y archivos ZIP de desarrollos en distintos lenguajes.">
   <title>Comparador de entornos web</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
@@ -20,19 +20,35 @@
 
     <section class="intro">
       <h2>¿Cuánto se parecen estas dos webs?</h2>
-      <p>Compara una captura, el contenido visible y algunos elementos de estructura. El análisis revisa únicamente la página indicada, sin iniciar sesión ni recorrer enlaces.</p>
+      <p>Compara URLs y/o ZIP de páginas descargadas o código fuente. Se revisan señales visuales, contenido, estructura y, si hay dos ZIP, similitudes del código sin ejecutarlo.</p>
     </section>
 
     <form id="compare-form" class="panel">
-      <div class="url-grid">
-        <label>
-          <span class="field-label">Entorno original</span>
-          <input id="first-url" name="firstUrl" type="url" placeholder="https://sitio-original.example" required maxlength="2048">
-        </label>
-        <label>
-          <span class="field-label">Entorno a comparar</span>
-          <input id="second-url" name="secondUrl" type="url" placeholder="https://otro-entorno.example" required maxlength="2048">
-        </label>
+      <div class="source-grid">
+        <fieldset class="source-card">
+          <legend>Entorno original</legend>
+          <label>
+            <span class="field-label">URL (opcional)</span>
+            <input id="first-url" name="firstUrl" type="url" placeholder="https://sitio-original.example" maxlength="2048">
+          </label>
+          <label class="file-label">
+            <span class="field-label">ZIP de página o código (opcional)</span>
+            <input id="first-zip" name="firstZip" type="file" accept=".zip,application/zip">
+          </label>
+          <small>Incluye al menos una URL o un ZIP para este entorno.</small>
+        </fieldset>
+        <fieldset class="source-card">
+          <legend>Entorno a comparar</legend>
+          <label>
+            <span class="field-label">URL (opcional)</span>
+            <input id="second-url" name="secondUrl" type="url" placeholder="https://otro-entorno.example" maxlength="2048">
+          </label>
+          <label class="file-label">
+            <span class="field-label">ZIP de página o código (opcional)</span>
+            <input id="second-zip" name="secondZip" type="file" accept=".zip,application/zip">
+          </label>
+          <small>Incluye al menos una URL o un ZIP para este entorno.</small>
+        </fieldset>
       </div>
 
       <div class="options">
@@ -44,13 +60,13 @@
           <input id="include-gemini" type="checkbox">
           <span>
             <strong>Análisis adicional con Gemini</strong>
-            <small>Envía a Google los títulos, encabezados, fragmentos de texto y puntuaciones. Requiere configurar la clave en el servidor.</small>
+            <small>Envía a Google títulos, fragmentos y, si adjuntas ZIP, muestras de código con redacción básica de secretos. Requiere configurar la clave.</small>
           </span>
         </label>
       </div>
 
       <div class="form-footer">
-        <p class="privacy-note">Solo se admiten URLs públicas HTTP/HTTPS. No introduzcas páginas privadas ni información sensible.</p>
+        <p class="privacy-note">Solo URLs públicas. ZIP de hasta 15 MB; no se extrae ni ejecuta código. Para comparar código sin HTML hacen falta ZIP de ambos entornos. No subas secretos.</p>
         <button id="submit-button" type="submit">Comparar webs <span aria-hidden="true">→</span></button>
       </div>
       <div id="status" class="status" role="status" aria-live="polite" hidden></div>
@@ -67,13 +83,15 @@
       <p class="caveat">Es una estimación técnica, no una prueba de copia ni una conclusión legal.</p>
 
       <div id="score-list" class="score-list"></div>
+      <p id="visual-detail" class="metric-note" hidden></p>
+      <p id="archive-summary" class="metric-note" hidden></p>
       <section id="gemini-result" class="gemini-result" hidden>
         <h3>Lectura de Gemini</h3>
         <p id="gemini-summary"></p>
       </section>
       <p id="gemini-warning" class="warning" hidden></p>
 
-      <div class="captures">
+      <div id="captures" class="captures" hidden>
         <article class="capture-card">
           <div class="capture-caption"><span>Original</span><strong id="first-title"></strong></div>
           <img id="first-image" alt="Captura del entorno original">

@@ -17,6 +17,7 @@ test('returns a weighted total and handles two empty structures', () => {
     structure: 100
   });
   assert.equal(jaccardSimilarity([], []), 100);
+  assert.deepEqual(calculateScores({ source: 64 }), { overall: 64, source: 64 });
 });
 
 test('rejects invalid component scores', () => {
