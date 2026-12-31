@@ -2,6 +2,8 @@
 
 Aplicación local para estimar similitudes entre dos entornos. Para cada entorno admite una URL pública, un ZIP o ambos. No inicia sesión, no envía formularios ni rastrea enlaces.
 
+Desarrollado por Freym PC mediante Copilot y Visual Studio Code en 2026.
+
 ## Requisitos
 
 - Node.js 20 o posterior.
