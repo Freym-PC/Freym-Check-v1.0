@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compara visualmente dos páginas web y revisa sus similitudes.">
+  <title>Comparador de entornos web</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">↗</div>
+      <div>
+        <p class="eyebrow">ANÁLISIS WEB</p>
+        <h1>Comparador de entornos</h1>
+      </div>
+    </header>
+
+    <section class="intro">
+      <h2>¿Cuánto se parecen estas dos webs?</h2>
+      <p>Compara una captura, el contenido visible y algunos elementos de estructura. El análisis revisa únicamente la página indicada, sin iniciar sesión ni recorrer enlaces.</p>
+    </section>
+
+    <form id="compare-form" class="panel">
+      <div class="url-grid">
+        <label>
+          <span class="field-label">Entorno original</span>
+          <input id="first-url" name="firstUrl" type="url" placeholder="https://sitio-original.example" required maxlength="2048">
+        </label>
+        <label>
+          <span class="field-label">Entorno a comparar</span>
+          <input id="second-url" name="secondUrl" type="url" placeholder="https://otro-entorno.example" required maxlength="2048">
+        </label>
+      </div>
+
+      <div class="options">
+        <label class="check-row">
+          <input id="authorized" type="checkbox" required>
+          <span>Confirmo que tengo autorización para comparar ambos sitios.</span>
+        </label>
+        <label class="check-row gemini-option">
+          <input id="include-gemini" type="checkbox">
+          <span>
+            <strong>Análisis adicional con Gemini</strong>
+            <small>Envía a Google los títulos, encabezados, fragmentos de texto y puntuaciones. Requiere configurar la clave en el servidor.</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="form-footer">
+        <p class="privacy-note">Solo se admiten URLs públicas HTTP/HTTPS. No introduzcas páginas privadas ni información sensible.</p>
+        <button id="submit-button" type="submit">Comparar webs <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">RESULTADO ESTIMADO</p>
+          <h2>Índice de similitud</h2>
+        </div>
+        <div class="score-badge"><strong id="overall-score">—</strong><span>%</span></div>
+      </div>
+      <p class="caveat">Es una estimación técnica, no una prueba de copia ni una conclusión legal.</p>
+
+      <div id="score-list" class="score-list"></div>
+      <section id="gemini-result" class="gemini-result" hidden>
+        <h3>Lectura de Gemini</h3>
+        <p id="gemini-summary"></p>
+      </section>
+      <p id="gemini-warning" class="warning" hidden></p>
+
+      <div class="captures">
+        <article class="capture-card">
+          <div class="capture-caption"><span>Original</span><strong id="first-title"></strong></div>
+          <img id="first-image" alt="Captura del entorno original">
+          <a id="first-link" target="_blank" rel="noopener noreferrer"></a>
+        </article>
+        <article class="capture-card">
+          <div class="capture-caption"><span>Comparado</span><strong id="second-title"></strong></div>
+          <img id="second-image" alt="Captura del entorno comparado">
+          <a id="second-link" target="_blank" rel="noopener noreferrer"></a>
+        </article>
+      </div>
+    </section>
+
+    <footer>Las páginas se abren en un navegador aislado y solo se consulta el contenido público accesible.</footer>
+  </main>
+</body>
+</html>
