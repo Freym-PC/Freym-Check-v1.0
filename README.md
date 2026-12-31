@@ -51,3 +51,12 @@ Usa solo sitios para los que tengas autorización. El servidor escucha en `127.0
 ```powershell
 npm test
 ```
+
+## Créditos y referencias
+
+- **Desarrollo y mantenimiento:** Freym PC ([perfil de GitHub](https://github.com/Freym-PC), [repositorio](https://github.com/Freym-PC/Freym-Check-v1.0)).
+- **Herramienta de asistencia:** GitHub Copilot, asistente de IA de GitHub para ayudar a escribir, entender y revisar código. Se cita como herramienta, no como coautor humano ni titular del proyecto; la responsabilidad del proyecto corresponde a Freym PC. [Qué es GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot).
+
+## Licencia
+
+Este proyecto se distribuye bajo la licencia Apache-2.0. Consulta el archivo [LICENSE](./LICENSE) para ver sus términos, incluidos los relativos a patentes. Las dependencias de terceros conservan sus propias licencias.
